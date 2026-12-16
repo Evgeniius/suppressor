@@ -188,7 +188,7 @@ jobs:
             Windows) asset=pluginval_Windows.zip ;;
           esac
           curl -sL "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/${asset}" -o pluginval.zip
-          unzip -q pluginval.zip -d pluginval-bin
+          pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'pluginval.zip' -DestinationPath 'pluginval-bin' -Force"
           find pluginval-bin -maxdepth 4 -type f | head -10
 
       - name: Download clap-validator 0.4.1
@@ -202,7 +202,7 @@ jobs:
             Windows) asset=clap-validator-0.4.1-127-g152b982-windows.zip ;;
           esac
           curl -sL "${base}/${asset}" -o clap-validator.zip
-          unzip -q clap-validator.zip -d clap-validator-bin
+          pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'clap-validator.zip' -DestinationPath 'clap-validator-bin' -Force"
           # zips wrap a tar.gz: unpack it too
           find clap-validator-bin -name "*.tar.gz" -exec tar xzf {} \;
           find . -maxdepth 4 -type f \( -name clap-validator -o -name clap-validator.exe \)
